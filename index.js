@@ -192,3 +192,62 @@ function generateBill() {
 // Call the function
 
 generateBill();
+
+
+
+// 11. push()
+products.push({
+    id: 6,
+    name: "Charger",
+    price: 700,
+    stock: 12
+});
+console.log("11. Push:", products);
+
+// 12. pop()
+products.pop();
+console.log("12. Pop:", products);
+
+// 13. unshift()
+products.unshift({
+    id: 6,
+    name: "Charger",
+    price: 700,
+    stock: 12
+});
+console.log("13. Unshift:", products);
+
+// 14. shift()
+products.shift();
+console.log("14. Shift:", products);
+
+// 15. slice()
+let firstThree = products.slice(0, 3);
+console.log("15. Slice:", firstThree);
+console.log("Original length:", products.length);
+
+// 16. splice()
+products.splice(2, 1);
+console.log("16. Splice:", products);
+
+// 17. for...in
+let mouse = products.find(p => p.name === "Mouse");
+
+console.log("17. Mouse details:");
+for (let key in mouse) {
+    console.log(key + ": " + mouse[key]);
+}
+
+// 18. map()
+let discountedProducts = products.map(product => ({
+    ...product,
+    price: product.price * 0.9
+}));
+
+console.log("18. Map - 10% discount:", discountedProducts);
+
+console.log("Original Mouse price:",
+    products.find(p => p.name === "Mouse").price);
+
+console.log("Discounted Mouse price:",
+    discountedProducts.find(p => p.name === "Mouse").price);
